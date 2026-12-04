@@ -1,0 +1,22 @@
+{
+  "name": "taifoon-near",
+  "private": true,
+  "type": "module",
+  "description": "Taifoon on NEAR: an A2A worker for the NEAR AI Agent Market, the NEAR AI enclave check, and a 1Click pay-in quote. Reads only.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node demo/near-flow.mjs all",
+    "card": "node demo/near-flow.mjs card",
+    "terms": "node demo/near-flow.mjs terms",
+    "quote": "node demo/near-flow.mjs quote",
+    "enclave": "node demo/near-flow.mjs enclave",
+    "serve": "node src/worker/serve.mjs serve"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@phala/dcap-qvl-node": "0.3.3"
+  }
+}
