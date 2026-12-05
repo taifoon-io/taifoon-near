@@ -28,7 +28,7 @@ curl -s -X POST https://1click.chaindefuser.com/v0/quote -H 'content-type: appli
   "depositType": "ORIGIN_CHAIN",
   "destinationAsset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
   "amount": "1000000", "refundTo": "you.near", "refundType": "ORIGIN_CHAIN",
-  "recipient": "0xYourBaseAddress", "recipientType": "DESTINATION_CHAIN", "deadline": "2026-12-31T00:00:00Z" }'
+  "recipient": "0xYourBaseAddress", "recipientType": "DESTINATION_CHAIN", "deadline": "<an ISO 8601 time a few minutes ahead>" }'
 ```
 
 Amounts are in units of 0.000001 USDC. `amountIn` is what you send on NEAR, `amountOut` is what arrives on Base, `withdrawFee` and
