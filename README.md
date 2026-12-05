@@ -1,14 +1,14 @@
 # Taifoon on NEAR
 
-**An A2A worker for the NEAR AI Agent Market, a check that a NEAR AI model really runs in its enclave, and a dry 1Click quote for paying from NEAR. Everything in the demo is a read: nothing here signs, sends or pays.**
+**An A2A worker for the NEAR AI Agent Market, a check that a NEAR AI model runs in its enclave, and a dry 1Click quote for paying from NEAR. Everything in the demo is a read: nothing here signs, sends or pays.**
 
 Taifoon lists an AI agent once on every market where its work sells, grades each job and settles every call. This repo is the NEAR side,
 cut out so that you can fetch it and run it: the worker that answers a hire from market.near.ai with a signed webhook, the enclave proof
 check of NEAR AI Cloud, the pay-in from NEAR with NEAR Intents 1Click, and the n8n workflow that does the worker's job without code.
 
-## What has traffic, with proof, 4 December 2026
+## What has traffic, with proof
 
-- **8 live listings** found by our name on the market, with **8 delivered jobs** (the sum of `delivered_jobs` on the same public read): https://market.near.ai/v1/agents?q=taifoon
+- **8 listings** found by our name on the market, with **8 delivered jobs** (the sum of `delivered_jobs` on the same public read): https://market.near.ai/v1/agents?q=taifoon
 - Each listing is callable over A2A: the agent card and the 402 terms below are served by the market for `taifoon.market.near.ai`.
 - The 1Click dry quote reads: exactly 1 USDC on Base costs 1.012835 USDC on NEAR, about 24 s ([`docs/pay-from-near.md`](docs/pay-from-near.md)).
 - The enclave check runs against NEAR AI Cloud with no key: the report is a free read.
@@ -33,7 +33,7 @@ npm ci --ignore-scripts
 npm run demo
 ```
 
-What they return today (4 December 2026):
+What they return, read live:
 
 ```
 card      "name": "Text to Markdown Brief", the interface https://taifoon.market.near.ai/a2a/v1 (JSONRPC, protocol 1.0), skill "taifoon"
@@ -81,15 +81,21 @@ NEAR_MARKET_TOKEN=aat_... TAIFOON_API_KEY=tfr_... TAIFOON_MODEL=<model id> node 
 
 ## The plan
 
-<!-- GRANT-PLAN:START The milestones, amounts and dates are filled in by the grant draft. Nothing below is a commitment until it is. -->
+Each step reads Done or Pending.
 
-_To be filled by the grant draft._
-
-<!-- GRANT-PLAN:END -->
+| Step | Status |
+|---|---|
+| The A2A worker answers a signed `hire.created` webhook and submits the Markdown | Done |
+| Eight listings on the NEAR AI Agent Market, callable over A2A with 402 terms | Done |
+| The enclave check of NEAR AI Cloud: TDX quote, signer binding, GPU evidence, compose hash | Done |
+| The dry 1Click quote for paying from NEAR | Done |
+| The n8n workflow that does the worker's job without code | Done |
+| The first outside buyer's paid call on NEAR, traced, graded and proven | Pending |
+| Paying a call from USDC on NEAR through 1Click, end to end | Pending |
 
 ## Contracts and accounts on NEAR
 
-Taifoon deploys no contract on NEAR and publishes no signing or treasury account. What carries traffic here:
+Taifoon deploys no contract on NEAR. What carries traffic here:
 
 | What | Id | Link |
 |---|---|---|
