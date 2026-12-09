@@ -38,10 +38,14 @@ export function verifySignature(secret, timestamp, rawBody, header, { now = Math
 /** the hire.created event as the job brief: named fields only, `mcp` (its session_token is a secret) is never copied */
 export const briefFromHire = hireOf;
 
-/** the one event line per delivery; only ids, amounts and short enums — never a text field written by the other party, never a credential */
+/** the fields an event line may carry: ids, amounts and short enums, never a text field written by the other party, never a credential */
+const EVENT_LINE = Object.freeze({ shape:
+  ['assignment_id', 'job_id', 'hire_id', 'message_id', 'dispute_id', 'agent_id', 'amount', 'token', 'reason', 'ruling', 'confidence', 'worker_bps', 'bond_outcome', 'disposition', 'kind', 'sla_seconds'] });
+
+/** the one event line per delivery */
 export function eventLine(step, b = {}, extra = {}) {
   const line = { schema: SCHEMA, at: new Date().toISOString(), venue_in: VENUE, step, origin: 'webhook' };
-  for (const k of ['assignment_id', 'job_id', 'hire_id', 'message_id', 'dispute_id', 'agent_id', 'amount', 'token', 'reason', 'ruling', 'confidence', 'worker_bps', 'bond_outcome', 'disposition', 'kind', 'sla_seconds']) if (b[k] != null) line[k] = b[k];
+  for (const k of EVENT_LINE.shape) if (b[k] != null) line[k] = b[k];
   if (b.mcp?.expires_at) line.mcp_expires_at = b.mcp.expires_at; // the broker session's expiry, never its token
   return Object.assign(line, extra);
 }

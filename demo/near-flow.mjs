@@ -5,12 +5,15 @@
 //   node demo/near-flow.mjs quote     a dry 1Click quote: exactly 1 USDC on Base from USDC on NEAR (--usdc 2, env NEAR_ACCOUNT, BASE_ADDRESS)
 //   node demo/near-flow.mjs enclave   the NEAR AI enclave check: report under our nonce, TDX quote, GPU evidence (--model <id>)
 //   node demo/near-flow.mjs all
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readQuote } from '../src/payin/oneclick.mjs';
 import { attestFirst } from '../src/attest/near-attest.mjs';
 
+const TEXT = JSON.parse(readFileSync(new URL('../src/text.json', import.meta.url), 'utf8'));
+
 export const AGENT_ORIGIN = process.env.NEAR_AGENT_ORIGIN || 'https://taifoon.market.near.ai';
-const get = async (url) => { const r = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(20_000) }); return { status: r.status, body: await r.json().catch(() => null) }; };
+const get = async (url) => { const r = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(20_000) }); return { status: r.status, body: await r.json().catch(() => null) }; }; // reason: a body that is not JSON reads as none, with its status kept
 
 export async function card(origin = AGENT_ORIGIN) {
   const { status, body } = await get(`${origin}/.well-known/agent-card.json`);
@@ -20,9 +23,9 @@ export async function card(origin = AGENT_ORIGIN) {
 
 /** an unpaid SendMessage: the market answers 402 with the price and the payee, and no work is done */
 export async function terms(origin = AGENT_ORIGIN) {
-  const send = { jsonrpc: '2.0', id: 1, method: 'SendMessage', params: { message: { messageId: 'quote-only-0001', role: 'ROLE_USER', parts: [{ text: 'Quote only: a read of the price, no work.' }] }, configuration: { historyLength: 0 } } };
+  const send = { jsonrpc: '2.0', id: 1, method: 'SendMessage', params: { message: { messageId: 'quote-only-0001', role: 'ROLE_USER', parts: [{ text: TEXT.quote_only }] }, configuration: { historyLength: 0 } } };
   const r = await fetch(`${origin}/a2a/v1`, { method: 'POST', headers: { 'content-type': 'application/json', 'a2a-version': '1.0' }, body: JSON.stringify(send), signal: AbortSignal.timeout(30_000) });
-  const body = await r.json().catch(() => null);
+  const body = await r.json().catch(() => null); // reason: a 402 without a JSON body still carries its header terms
   const published = await get(`${origin}/.well-known/x402`);
   return { ok: r.status === 402, status: r.status, x402Version: body?.x402Version, accepts: body?.accepts, error: body?.error, publishedPayees: published.body?.recipients };
 }

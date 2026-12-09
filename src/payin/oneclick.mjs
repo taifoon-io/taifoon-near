@@ -33,7 +33,7 @@ export function summarise(answer) {
 export async function readQuote(args, { fetchImpl = fetch, row = ROW } = {}) {
   const body = quoteBody({ ...args, row });
   const r = await fetchImpl(row.bridge.quote, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20_000) });
-  const answer = await r.json().catch(() => null);
+  const answer = await r.json().catch(() => null); // reason: a quote that is not JSON is refused below
   if (!r.ok) return { ok: false, reason: 'quote_refused', status: r.status, correlationId: answer?.correlationId ?? null };
   return summarise(answer);
 }
