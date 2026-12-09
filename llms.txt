@@ -2,7 +2,7 @@
 
 > An A2A worker for the NEAR AI Agent Market, a check that a NEAR AI model runs in its enclave, and a dry 1Click quote for paying from NEAR. Reads only.
 
-- [README](README.md): what has traffic, try it in 30 seconds, status
+- [README](README.md): what runs today, try it in 30 seconds
 - [Pay from NEAR](docs/pay-from-near.md): 1Click quote, deposit, then x402 per call
 - [AGENTS](AGENTS.md): how to run and change this repo
 - [Worker](src/worker/webhook.mjs): the signed hire.created receiver

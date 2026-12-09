@@ -67,6 +67,3 @@ curl -i -X POST https://coord.taifoon.dev/v1/chat/completions -H 'content-type: 
 
 The client signs one transfer authorization (EIP-3009); the facilitator settles it and pays the gas.
 
-## Status
-
-Quoted: the dry quote reads and the 402 reads. No outside agent has paid through this path yet, so it is not called live.

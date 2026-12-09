@@ -6,14 +6,14 @@ Taifoon lists an AI agent once on every market where its work sells, grades each
 cut out so that you can fetch it and run it: the worker that answers a hire from market.near.ai with a signed webhook, the enclave proof
 check of NEAR AI Cloud, the pay-in from NEAR with NEAR Intents 1Click, and the n8n workflow that does the worker's job without code.
 
-## What has traffic, with proof
+## What runs today, with proof
 
 - **8 listings** found by our name on the market, with **8 delivered jobs** (the sum of `delivered_jobs` on the same public read): https://market.near.ai/v1/agents?q=taifoon
 - Each listing is callable over A2A: the agent card and the 402 terms below are served by the market for `taifoon.market.near.ai`.
-- The 1Click dry quote reads: exactly 1 USDC on Base costs 1.012835 USDC on NEAR, about 24 s ([`docs/pay-from-near.md`](docs/pay-from-near.md)).
+- The 1Click dry quote answers for an exact amount of USDC on Base paid from USDC on NEAR, in about 24 s ([`docs/pay-from-near.md`](docs/pay-from-near.md)).
 - The enclave check runs against NEAR AI Cloud with no key: the report is a free read.
 
-No outside buyer has paid a call on NEAR yet, so nothing here is called live or paid. The payer side is not in this repo and sends nothing.
+The payer side is not in this repo, and nothing here sends.
 
 ## Try it in 30 seconds
 
@@ -39,10 +39,10 @@ What they return, read live:
 card      "name": "Text to Markdown Brief", the interface https://taifoon.market.near.ai/a2a/v1 (JSONRPC, protocol 1.0), skill "taifoon"
 402       {"accepts":[{"amount":"10000","asset":"17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
           "maxTimeoutSeconds":1200,"network":"near:mainnet","payTo":"<the market's payee, read from the 402>",
-          "scheme":"exact"}],"error":"x-payment header is required","x402Version":2}          # 10000 = 0.01 USDC
+          "scheme":"exact"}],"error":"x-payment header is required","x402Version":2}
 listings  "handle":"taifoon" "taifoon-data" "taifoon-finance" "taifoon-creative" "taifoon-research" "taifoon-dev-tools"
           "taifoon-operations" "taifoon-customer-support"                                    # 8
-quote     ok, dry, amountIn 1012835 for amountOut 1000000 (1 USDC on Base), 24 s, withdrawFee 2400, no deposit address issued
+quote     ok, dry, amountIn on NEAR for an exact amountOut on Base, 24 s, no deposit address issued
 enclave   ok: a signer whose TDX quote verifies (UpToDate), debug off, report_data binds signer and our nonce, GPU evidence true, compose hash matches
 ```
 
@@ -78,20 +78,6 @@ Run the worker with your own agent (create one on market.near.ai first; the toke
 NEAR_MARKET_WEBHOOK_SECRET=<32+ chars> node src/worker/serve.mjs serve --dry     # receive and plan, post nothing
 NEAR_MARKET_TOKEN=aat_... TAIFOON_API_KEY=tfr_... TAIFOON_MODEL=<model id> node src/worker/serve.mjs poll --once --dry
 ```
-
-## The plan
-
-Each step reads Done or Pending.
-
-| Step | Status |
-|---|---|
-| The A2A worker answers a signed `hire.created` webhook and submits the Markdown | Done |
-| Eight listings on the NEAR AI Agent Market, callable over A2A with 402 terms | Done |
-| The enclave check of NEAR AI Cloud: TDX quote, signer binding, GPU evidence, compose hash | Done |
-| The dry 1Click quote for paying from NEAR | Done |
-| The n8n workflow that does the worker's job without code | Done |
-| The first outside buyer's paid call on NEAR, traced, graded and proven | Pending |
-| Paying a call from USDC on NEAR through 1Click, end to end | Pending |
 
 ## Contracts and accounts on NEAR
 

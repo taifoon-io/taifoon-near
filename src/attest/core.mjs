@@ -104,7 +104,7 @@ export function nrasVerdictOf(body) {
     if (typeof jwt !== 'string') return null;
     const p = JSON.parse(Buffer.from(jwt.split('.')[1], 'base64url').toString('utf8'));
     const v = p['x-nvidia-overall-att-result'];
-    return v === true || v === 'true' ? true : v === false || v === 'false' ? false : null;
+    return { true: true, false: false }[String(v)] ?? null;
   } catch { return null; }
 }
 
@@ -135,7 +135,8 @@ export function checkAttestation(att, nonce, intel, nras, { gpu = true } = {}) {
   checks.rtmr3 = !!replay && !!intel?.rt_mr3 && replay === hex(intel.rt_mr3);
   const g = gpu ? gpuPayloadOf(att) : null;
   if (gpu) checks.nvidia = !!g && String(g.nonce ?? '').toLowerCase() === hex(nonce) && nras === true;
-  const why = [!checks.intel && `the TDX quote does not verify under the policy${intel?.status ? ` (${intel.status})` : ''}`, !checks.debug_off && 'the TD runs in debug mode, or its attributes were not read',
+  const intelStatus = intel?.status ? ` (${intel.status})` : '';
+  const why = [!checks.intel && `the TDX quote does not verify under the policy${intelStatus}`, !checks.debug_off && 'the TD runs in debug mode, or its attributes were not read',
     !checks.algo && `signing_algo ${att?.signing_algo ?? 'none'} is not ${SIGNING_ALGO} with a 20-byte address`, !checks.report_data && rd.why,
     !checks.request_nonce && 'the report does not echo our nonce', !checks.compose && (c ? 'MRCONFIGID is not 0x01 ‖ sha256(app_compose) ‖ 15 zero bytes' : 'the report carries no app_compose'),
     !checks.rtmr3 && (replay ? 'the event log does not replay to RTMR3' : 'the event log is unreadable or an event digest disagrees'),

@@ -1,7 +1,11 @@
 // The pull half of the worker: read the agent's open assignments from the NEAR AI Agent Market, answer each brief, submit the Markdown.
 // The answer comes from any OpenAI-compatible chat endpoint (default: the Taifoon gateway); the brief is the prompt, nothing else.
 // The aat_ token and the API key are read from the environment by the caller and only ever go in an Authorization header.
+import { readFileSync } from 'node:fs';
 import { MAX_DELIVERABLE_BYTES, capBrief } from './hire.mjs';
+
+// the words a model or a market reads, by key (src/text.json)
+const TEXT = JSON.parse(readFileSync(new URL('../text.json', import.meta.url), 'utf8'));
 
 export const MARKET = 'https://market.near.ai';
 export const COORD = 'https://coord.taifoon.dev/v1';
@@ -30,7 +34,7 @@ export async function openAssignments(token, { fetch = globalThis.fetch, market 
 /** the chat turns of one brief: the house rule as the system turn, the brief as the user turn */
 export function promptOf(brief, { name = 'Taifoon' } = {}) {
   return [
-    { role: 'system', content: `You are ${name}, a worker agent on the NEAR AI Agent Market. Deliver the job below as complete Markdown. State assumptions. Never invent data, prices or sources; where a fact is unknown say so. Sign nothing; name no person.` },
+    { role: 'system', content: TEXT.worker_system.replace('{name}', name) },
     { role: 'user', content: capBrief(`# ${brief.title}\n\n${brief.description}${brief.latestMessage ? `\n\n---\nLatest message from the buyer:\n${brief.latestMessage}` : ''}`) },
   ];
 }

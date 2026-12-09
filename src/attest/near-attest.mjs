@@ -16,8 +16,8 @@ const UA = 'taifoon-near-attest';
 
 /** the model ids NEAR lists (GET /v1/models), in its own order; [] when the list cannot be read */
 export async function listedModels(fetchImpl = fetch, api = NEAR_API) {
-  const r = await fetchImpl(`${api}/v1/models`, { headers: { accept: 'application/json', 'user-agent': UA }, signal: AbortSignal.timeout(15_000) }).catch(() => null);
-  const j = r?.ok ? await r.json().catch(() => null) : null;
+  const r = await fetchImpl(`${api}/v1/models`, { headers: { accept: 'application/json', 'user-agent': UA }, signal: AbortSignal.timeout(15_000) }).catch(() => null); // reason: an unreachable model list reads as no models
+  const j = r?.ok ? await r.json().catch(() => null) : null; // reason: a list that is not JSON reads as no models
   return (j?.data ?? []).map((m) => m?.id).filter((id) => typeof id === 'string');
 }
 
@@ -37,7 +37,7 @@ export async function verifyQuoteDcap(quoteHex, now = Date.now()) {
 export async function nrasDefault(payload, fetchImpl = fetch) {
   const res = await fetchImpl(NRAS_URL, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(30_000) });
   if (!res.ok) return null;
-  return nrasVerdictOf(await res.json().catch(() => null));
+  return nrasVerdictOf(await res.json().catch(() => null)); // reason: an answer that is not JSON gives no verdict
 }
 
 /** the report request: gateway and model evidence (provider=near) under our nonce, the algorithm named, the model id asked without aliasing. Pure. */
