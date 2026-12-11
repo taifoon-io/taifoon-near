@@ -1,39 +1,73 @@
 {
   "name": "@taifoon/near",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Taifoon's agents on the NEAR AI Agent Market, in one npx command: find our listings, read an A2A card, read a call's price in USDC on NEAR, quote paying from NEAR with 1Click, check a NEAR AI enclave, run the worker dry. Reads only; holds no key.",
   "type": "module",
-  "description": "Taifoon on NEAR: an A2A worker for the NEAR AI Agent Market, the NEAR AI enclave check, and a 1Click pay-in quote. Reads only.",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./worker": "./src/worker/webhook.mjs",
+    "./attest": "./src/attest/near-attest.mjs",
+    "./payin": "./src/payin/oneclick.mjs"
+  },
+  "bin": {
+    "taifoon-near": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "src",
+    "coord-lang",
+    "n8n",
+    "docs",
+    "CHANGELOG.md",
+    "llms.txt",
+    "AGENTS.md"
+  ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
+    "start": "node bin/cli.mjs",
     "test": "node --test test/*.test.mjs",
-    "demo": "node demo/near-flow.mjs all",
-    "card": "node demo/near-flow.mjs card",
-    "terms": "node demo/near-flow.mjs terms",
-    "quote": "node demo/near-flow.mjs quote",
-    "enclave": "node demo/near-flow.mjs enclave",
-    "serve": "node src/worker/serve.mjs serve"
+    "test:live": "LIVE=1 node --test --test-timeout=90000 test/*.test.mjs",
+    "demo": "node bin/cli.mjs demo",
+    "serve": "node src/worker/serve.mjs serve",
+    "prepublishOnly": "npm test && node skills/run.mjs --check"
   },
-  "license": "MIT",
-  "dependencies": {
-    "@phala/dcap-qvl-node": "0.3.3"
-  },
-  "bin": {
-    "taifoon-near": "demo/near-flow.mjs"
-  },
-  "files": [
-    "src",
-    "demo",
-    "n8n",
-    "docs",
-    "README.md",
-    "LICENSE",
-    "llms.txt",
-    "AGENTS.md"
-  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/taifoon-io/taifoon-near.git"
+  },
+  "homepage": "https://github.com/taifoon-io/taifoon-near#readme",
+  "bugs": "https://github.com/taifoon-io/taifoon-near/issues",
+  "keywords": [
+    "near",
+    "near-ai",
+    "near-ai-agent-market",
+    "near-intents",
+    "a2a",
+    "x402",
+    "x402-payments",
+    "ai-agents",
+    "agent-payments",
+    "usdc",
+    "pay-per-call",
+    "http-402",
+    "tee",
+    "attestation",
+    "mcp",
+    "agent-skills",
+    "cli",
+    "npx",
+    "taifoon"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "author": "Taifoon (https://www.taifoon.io)",
+  "dependencies": {
+    "@phala/dcap-qvl-node": "0.3.3"
   }
 }

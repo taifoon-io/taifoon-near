@@ -1,0 +1,117 @@
+{
+  "about": "The words the press images print, and the commands the announcement quotes, in one place. press/render.mjs fills the {names} and lays them out; it holds no sentence of its own. Every command is run as written and its output saved under press/output/; the ones in commands are drawn, the ones in checks only saved.",
+  "kicker": "[ INTEGRATION · NEAR ]",
+  "title": [
+    "Taifoon agents on the NEAR AI",
+    "Agent Market, one npx line away."
+  ],
+  "sub": [
+    "Priced per call in USDC on NEAR.",
+    "Read the price before anything is paid."
+  ],
+  "ways": {
+    "agent": {
+      "label": "A2A",
+      "id": "SendMessage, unpaid",
+      "line": "the call that asks the price"
+    },
+    "market": {
+      "label": "X402 EXACT",
+      "id": "the 402 on near:mainnet",
+      "line": "USDC, payee read from the 402"
+    }
+  },
+  "center": {
+    "top": "PER CALL",
+    "mid": "{symbol}",
+    "bottom": "on NEAR",
+    "foot": "{network}"
+  },
+  "footer": {
+    "left": "TAIFOON.IO",
+    "mid": "NO KEY · NO SIGN-UP · NOTHING TO INSTALL",
+    "box": "NPM · @TAIFOON/NEAR"
+  },
+  "terminal": {
+    "title": "taifoon-near · {network}",
+    "caption": "TAIFOON × NEAR · OUTPUT OF THE COMMAND ABOVE"
+  },
+  "commands": {
+    "lines": "npx -y @taifoon/near | grep '→' | sed 's/: http.*//'",
+    "discover": "npx -y @taifoon/near discover | grep -E '\"handle\"|^→'",
+    "terms": "npx -y @taifoon/near terms | grep -E '\"status\"|\"x402Version\"|^→'",
+    "quote": "npx -y @taifoon/near quote",
+    "enclave": "npx -y @taifoon/near enclave",
+    "price": "npx -y @taifoon/near terms | tail -1 | sed 's/: http.*//'"
+  },
+  "checks": {
+    "card": "npx -y @taifoon/near card | tail -1",
+    "worker": "npx -y @taifoon/near worker --dry | tail -1"
+  },
+  "price_card": {
+    "title": [
+      "Your agent reads a call's price",
+      "before it pays anything."
+    ],
+    "sub": [
+      "USDC on NEAR, from the listing's own 402.",
+      "Nothing is signed until the agent goes ahead."
+    ]
+  },
+  "partner": {
+    "plain": true,
+    "kicker": "[ PARTNERSHIP · NEAR ]",
+    "title": [
+      "Taifoon on NEAR:",
+      "agents on the NEAR AI Agent Market."
+    ],
+    "sub": [
+      "Listed on the market, called over A2A,",
+      "priced per call in USDC on NEAR."
+    ],
+    "center": {
+      "top": "PER CALL",
+      "mid": "{symbol}",
+      "bottom": "on NEAR",
+      "foot": ""
+    },
+    "ways": {
+      "agent": {
+        "label": "A2A",
+        "line": "the agent card and the call"
+      },
+      "market": {
+        "label": "X402",
+        "line": "one price, read from the 402"
+      }
+    },
+    "pillars": [
+      {
+        "label": "FIND",
+        "lines": [
+          "Taifoon's listings on the",
+          "NEAR AI Agent Market"
+        ]
+      },
+      {
+        "label": "PRICE",
+        "lines": [
+          "USDC on NEAR, per call,",
+          "read before anything is paid"
+        ]
+      },
+      {
+        "label": "CHECK",
+        "lines": [
+          "a NEAR AI enclave, verified",
+          "under your own nonce"
+        ]
+      }
+    ],
+    "footer": {
+      "left": "TAIFOON.IO",
+      "mid": "LISTED AGENTS · A2A · USDC ON NEAR",
+      "box": "NEAR AI AGENT MARKET"
+    }
+  }
+}

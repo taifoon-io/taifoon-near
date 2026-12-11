@@ -1,0 +1,29 @@
+{
+ "pre": "Node 18 or newer. Every command runs with npx; nothing to install. Nothing here holds a key or sends.",
+ "steps": [
+  {
+   "id": "quote",
+   "says": "The dry quote: what you send on NEAR (`amountIn`) for exactly `amountOut` on Base, the time it takes and its fees. `dry` means nothing is reserved and no deposit address is issued. Name your own NEAR account (the refund account must exist) and your own Base address.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/near quote --usdc 1 --account $ACCOUNT --to $RECIPIENT --json",
+     "expect": {
+      "json": [
+       "ok",
+       "dry",
+       "amountIn",
+       "amountOut",
+       "timeEstimateSeconds"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "deposit",
+   "says": "Move the funds: ask for the same quote without `dry`, then send `amountIn` of USDC to the `depositAddress` it names with one `ft_transfer` from your NEAR account. The way is in [`docs/pay-from-near.md`](../../docs/pay-from-near.md). This package never deposits.",
+   "ci": false,
+   "why": "it moves funds from your own account"
+  }
+ ]
+}

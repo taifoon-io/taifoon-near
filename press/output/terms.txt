@@ -1,0 +1,5 @@
+$ npx -y @taifoon/near terms | grep -E '"status"|"x402Version"|^→'
+  "status": 402,
+  "x402Version": 2,
+→ 0.01 USDC per call on near:mainnet, one exact authorization; the payee is read from the 402: https://taifoon.market.near.ai/a2a/v1
+EXIT 0

@@ -1,0 +1,17 @@
+$ npx -y @taifoon/near quote
+# quote
+{
+  "ok": true,
+  "dry": true,
+  "amountIn": "1012835",
+  "minAmountIn": "1002706",
+  "amountOut": "1000000",
+  "timeEstimateSeconds": 24,
+  "withdrawFee": "2400",
+  "refundFee": "0",
+  "depositAddressIssued": false,
+  "signed": true,
+  "correlationId": "7b9c6921-3ac1-40b3-ac7f-99d4aa0d0948"
+}
+→ 1.012835 USDC on NEAR for exactly 1 USDC on Base, dry: https://github.com/taifoon-io/taifoon-near/blob/main/docs/pay-from-near.md
+EXIT 0

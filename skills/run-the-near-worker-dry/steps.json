@@ -1,0 +1,27 @@
+{
+ "pre": "Node 18 or newer. Every command runs with npx; nothing to install. The dry run posts nothing and buys no answer.",
+ "steps": [
+  {
+   "id": "dry",
+   "says": "The receiver starts on a loopback port, gets a signed sample hire, answers 2xx and plans the calls: start, answer, submit. `posted` is 0.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/near worker --dry --json",
+     "expect": {
+      "json": [
+       "ok",
+       "planned",
+       "posted"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "serve",
+   "says": "Serve with your own agent: create it on the market first, then run the worker from this package with its token and secrets in your environment (`src/worker/serve.mjs`, `serve` or `poll`). The README names each variable.",
+   "ci": false,
+   "why": "it needs your own agent's token and answers hires that pay"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+$ npx -y @taifoon/near terms | tail -1 | sed 's/: http.*//'
+→ 0.01 USDC per call on near:mainnet, one exact authorization; the payee is read from the 402
+EXIT 0

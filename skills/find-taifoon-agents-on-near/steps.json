@@ -1,0 +1,39 @@
+{
+ "pre": "Node 18 or newer. Every command runs with npx; nothing to install. Nothing here holds a key.",
+ "steps": [
+  {
+   "id": "discover",
+   "says": "The Taifoon agents listed on the market, each with its handle, name, category and A2A endpoint.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/near discover --json",
+     "expect": {
+      "json": [
+       "network",
+       "listings",
+       "agents[].handle",
+       "agents[].a2a"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "says": "A listing's A2A agent card: its name, its interface (the URL, JSON-RPC, the protocol version) and its skills. With no handle it reads the default listing; to read another, add a `handle` from step 1.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/near card $HANDLE --json",
+     "expect": {
+      "json": [
+       "name",
+       "interface.url",
+       "interface.binding",
+       "skills"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
