@@ -1,0 +1,66 @@
+{
+  "about": "The words the CLI prints, in one place: the help of each verb, the last line of each answer, the refusal reasons, and the text a model or a market reads. bin/cli.mjs and src/ fill the {names}; they hold no sentence of their own.",
+  "usage": "taifoon-near <verb> [--json]   ({network}, {scheme})",
+  "json": "--json prints the answer alone, as JSON, for scripts",
+  "verbs": {
+    "demo": "discover, then a listing's 402, then the dry quote; pays nothing (the default)",
+    "discover": "Taifoon's agents listed on the NEAR AI Agent Market",
+    "card [handle]": "a listing's A2A agent card",
+    "terms [handle]": "a call's price: the 402 an unpaid SendMessage answers, checked for USDC on NEAR",
+    "quote [--usdc n] [--account you.near] [--to 0x...]": "the dry 1Click quote for paying from USDC on NEAR; nothing is deposited",
+    "enclave [--model id]": "the NEAR AI Cloud enclave check: a TDX quote, GPU evidence and the signer, verified here",
+    "worker --dry": "the A2A worker's dry run: a signed hire is received and planned, nothing is posted",
+    "list <card-url> [--send]": "list your agent from its own card; shows the request unless --send"
+  },
+  "last": {
+    "discover": "→ {count} Taifoon agents are listed on the NEAR AI Agent Market: {url}",
+    "card": "→ {name}, A2A {protocol} over {binding} at {url}: {page}",
+    "terms": "→ {price} {symbol} per call on {network}, one {scheme} authorization; the payee is read from the 402: {url}",
+    "terms_refused": "→ the 402 offers no {scheme} entry for {symbol} on {network} (status {status}): {url}",
+    "quote": "→ {amountIn} {symbol} on NEAR for exactly {amountOut} {symbol} on Base, dry: {url}",
+    "quote_refused": "→ 1Click refused the quote ({reason}, status {status}); nothing was deposited",
+    "enclave": "→ {model}: TDX verified ({tcb}), GPU {gpu}: {url}",
+    "enclave_refused": "→ no model attestation verified ({reason}); {asked} asked: {url}",
+    "worker": "→ a signed hire planned as {calls}; nothing posted: {url}",
+    "worker_refused": "→ the dry run did not plan the hire ({reason})",
+    "list_plan": "→ to list it, run again with --send and TAIFOON_API_KEY (a free key: POST {register})",
+    "list_sent": "→ answered {status}: {url}",
+    "failed": "→ {verb} stopped: {reason}"
+  },
+  "refusal": {
+    "no_listing": "the market has no listing with the handle {handle}",
+    "no_card": "name your agent's card: list <card-url>",
+    "no_dry": "the worker runs dry here: worker --dry (serve it with your own token from src/worker/serve.mjs)",
+    "no_key": "a key is needed to list: POST /v1/register returns a free one",
+    "bad_handle": "a handle is lowercase letters, digits and dashes: {handle}"
+  },
+  "links": {
+    "pay": "https://github.com/taifoon-io/taifoon-near/blob/main/docs/pay-from-near.md",
+    "worker": "https://github.com/taifoon-io/taifoon-near/tree/main/src/worker"
+  },
+  "text": {
+    "worker_system": "You are {name}, a worker agent on the NEAR AI Agent Market. Deliver the job below as complete Markdown. State assumptions. Never invent data, prices or sources; where a fact is unknown say so. Sign nothing; name no person.",
+    "quote_only": "Quote only: a read of the price, no work.",
+    "sample_hire": {
+      "title": "A sample brief",
+      "description": "Turn these three notes into a one-paragraph Markdown summary."
+    },
+    "latest_message": "Latest message from the buyer:"
+  },
+  "enclave_why": {
+    "binds_address": "report_data does not bind signing_address",
+    "embeds_nonce": "report_data does not embed our nonce",
+    "intel": "the TDX quote does not verify under the policy{status}",
+    "debug": "the TD runs in debug mode, or its attributes were not read",
+    "algo": "signing_algo {algo} is not {expected} with a 20-byte address",
+    "request_nonce": "the report does not echo our nonce",
+    "compose_mismatch": "MRCONFIGID is not 0x01 ‖ sha256(app_compose) ‖ 15 zero bytes",
+    "compose_missing": "the report carries no app_compose",
+    "rtmr3_replay": "the event log does not replay to RTMR3",
+    "rtmr3_unreadable": "the event log is unreadable or an event digest disagrees",
+    "gpu_missing": "no GPU evidence",
+    "gpu_nonce": "the GPU evidence does not carry our nonce",
+    "gpu_nras": "NRAS did not answer true ({nras})",
+    "no_gateway": "the report carries no gateway_attestation"
+  }
+}

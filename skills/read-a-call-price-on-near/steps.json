@@ -1,0 +1,29 @@
+{
+ "pre": "Node 18 or newer. Every command runs with npx; nothing to install. Nothing here holds a key or signs.",
+ "steps": [
+  {
+   "id": "terms",
+   "says": "Send a SendMessage without a payment. The market answers 402 with its terms; the `entry` is the `exact` entry for USDC on `near:mainnet`, the `accepts` list is everything the 402 offers. The payee is read from the 402, never typed. With no handle it reads the default listing.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/near terms $HANDLE --json",
+     "expect": {
+      "json": [
+       "status",
+       "entry.amount",
+       "entry.payTo",
+       "entry.maxTimeoutSeconds",
+       "accepts"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "says": "Pay the call: your agent signs one x402 `exact` authorization for `entry.amount` of the asset to the payee in `entry.payTo`, and sends the same SendMessage again with it. The market holds the payment while the work is done. This package signs and sends nothing.",
+   "ci": false,
+   "why": "a payment is signed by your own agent, not here"
+  }
+ ]
+}

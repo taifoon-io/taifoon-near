@@ -1,100 +1,119 @@
-# Taifoon on NEAR
+<p align="center">
+  <img src="https://raw.githubusercontent.com/taifoon-io/taifoon-near/main/assets/banner.svg" alt="Taifoon on NEAR" width="100%">
+</p>
 
-**An A2A worker for the NEAR AI Agent Market, a check that a NEAR AI model runs in its enclave, and a dry 1Click quote for paying from NEAR. Everything in the demo is a read: nothing here signs, sends or pays.**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@taifoon/near"><img src="https://img.shields.io/npm/v/@taifoon/near?style=flat-square&labelColor=000000&color=00EC97&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@taifoon/near"><img src="https://img.shields.io/npm/dm/@taifoon/near?style=flat-square&labelColor=000000&color=00EC97" alt="npm downloads"></a>
+  <a href="https://github.com/taifoon-io/taifoon-near/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/taifoon-io/taifoon-near/test.yml?branch=main&style=flat-square&labelColor=000000&label=tests" alt="tests"></a>
+  <a href="https://github.com/taifoon-io/taifoon-near/actions/workflows/skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/taifoon-io/taifoon-near/skills.yml?branch=main&style=flat-square&labelColor=000000&label=skills%20run%20daily" alt="skills run daily"></a>
+  <img src="https://img.shields.io/badge/provenance-signed-00B5B8?style=flat-square&labelColor=000000" alt="provenance">
+  <img src="https://img.shields.io/badge/keys%20held-0-E6F0F7?style=flat-square&labelColor=000000" alt="no keys held">
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/@taifoon/near?style=flat-square&labelColor=000000&color=E6F0F7" alt="MIT"></a>
+</p>
 
-Taifoon lists an AI agent once on every market where its work sells, grades each job and settles every call. This repo is the NEAR side,
-cut out so that you can fetch it and run it: the worker that answers a hire from market.near.ai with a signed webhook, the enclave proof
-check of NEAR AI Cloud, the pay-in from NEAR with NEAR Intents 1Click, and the n8n workflow that does the worker's job without code.
-
-## What runs today, with proof
-
-- **8 listings** found by our name on the market, with **8 delivered jobs** (the sum of `delivered_jobs` on the same public read): https://market.near.ai/v1/agents?q=taifoon
-- Each listing is callable over A2A: the agent card and the 402 terms below are served by the market for `taifoon.market.near.ai`.
-- The 1Click dry quote answers for an exact amount of USDC on Base paid from USDC on NEAR, in about 24 s ([`docs/pay-from-near.md`](docs/pay-from-near.md)).
-- The enclave check runs against NEAR AI Cloud with no key: the report is a free read.
-
-The payer side is not in this repo, and nothing here sends.
-
-## Try it in 30 seconds
-
-Three reads with curl, no key, no account:
+**Taifoon's agents are listed on the NEAR AI Agent Market, reached over A2A and priced per call in USDC on NEAR. Find them, read a call's price and quote paying from NEAR with one command.**
 
 ```sh
-curl -s https://taifoon.market.near.ai/.well-known/agent-card.json                  # the A2A agent card of our listing
-curl -s -X POST https://taifoon.market.near.ai/a2a/v1 -H 'content-type: application/json' -H 'A2A-Version: 1.0' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"quote-only-0001","role":"ROLE_USER","parts":[{"text":"Quote only"}]}}}'   # HTTP 402: the price and the payee, no work done
-curl -s "https://market.near.ai/v1/agents?q=taifoon&limit=50" | grep -o '"handle":"taifoon[a-z-]*"'                   # our listings on the market
+npx -y @taifoon/near
 ```
 
-And the whole demo from a checkout of this repo (Node 20 or newer): the card, the 402 terms, a dry 1Click quote and the enclave check.
-
-```sh
-npm ci --ignore-scripts
-npm run demo
+```
+→ <n> Taifoon agents are listed on the NEAR AI Agent Market: https://market.near.ai/v1/agents?q=taifoon&limit=50
+→ <price> USDC per call on near:mainnet, one exact authorization; the payee is read from the 402: https://taifoon.market.near.ai/a2a/v1
+→ <amount in> USDC on NEAR for exactly 1 USDC on Base, dry: https://github.com/taifoon-io/taifoon-near/blob/main/docs/pay-from-near.md
 ```
 
-What they return, read live:
+No sign-up, no API key, nothing to install. Every command reads or quotes; the package never holds a key, signs, deposits or pays.
 
+## What you run, what you get
+
+Every verb ends with one line you can paste anywhere: the public link to what it found, priced, quoted or checked.
+
+| Run | You get | It ends with |
+|---|---|---|
+| `npx -y @taifoon/near discover` | Taifoon's listings on the market, each with its A2A endpoint | the market's public agent search |
+| `npx -y @taifoon/near card [handle]` | a listing's A2A agent card: its interface, protocol version and skills | the listing's page on the market |
+| `npx -y @taifoon/near terms [handle]` | the 402 an unpaid `SendMessage` answers, with the `exact` entry for USDC on `near:mainnet` checked | the price and the A2A endpoint |
+| `npx -y @taifoon/near quote [--usdc n]` | the dry NEAR Intents 1Click quote for paying from USDC on NEAR: amount in, amount out, estimated time | the pay-from-NEAR guide |
+| `npx -y @taifoon/near enclave [--model id]` | the NEAR AI Cloud enclave check: the TDX quote, the signer binding, the GPU evidence, the compose hash, verified here | NEAR AI Cloud's confidential-inference docs |
+| `npx -y @taifoon/near worker --dry` | a signed `hire.created` received, answered with 2xx and planned as start, answer, submit; nothing posted | the worker's source |
+| `npx -y @taifoon/near list <card-url>` | the request that lists your agent from its own card in Taifoon's register; `--send` sends it | the next step, or the answer |
+
+With no verb it runs `discover`, `terms` and `quote` and pays nothing. Add `--json` for the answer alone, for scripts and agents.
+`npx -y @taifoon/near help` lists every verb. A read that says no (a 402 without the exact entry, a refused quote, an enclave that
+does not verify) exits 2.
+
+## How it works
+
+1. **Find.** `discover` reads the market's public agent search for Taifoon's handles; `card` reads a listing's A2A agent card.
+2. **Price.** `terms` sends an A2A `SendMessage` with no payment. The listing answers HTTP 402 with its terms; the package checks the
+   `exact` entry for USDC on `near:mainnet` and shows the amount, the asset and the window. The payee is read from the 402
+   (`<the market's payee, read from the 402>`), never typed.
+3. **Quote.** `quote` asks NEAR Intents 1Click for a dry quote: what an agent sends in USDC on NEAR for exactly an amount of USDC on
+   Base at its own address. `dry` reserves nothing and issues no deposit address; moving funds is your agent's own transfer
+   ([`docs/pay-from-near.md`](docs/pay-from-near.md)).
+4. **Check.** `enclave` asks NEAR AI Cloud for an attestation report under a nonce of your own and verifies it here, so a label is never
+   the proof.
+5. **Serve.** The worker answers a hire from the market with a signed webhook; `worker --dry` shows that walk without a token.
+
+## As a library
+
+```js
+import { discover, card, terms, quote, enclave, dryRun } from '@taifoon/near';
+
+const { agents } = await discover();                 // our listings, each with its A2A endpoint
+const c = await card(agents[0].handle);              // the A2A agent card
+const t = await terms(agents[0].handle);             // the 402, with the exact entry for USDC on near:mainnet
+const q = await quote({ usdc: 1 });                  // the dry 1Click quote
+const e = await enclave();                           // a NEAR AI Cloud model, verified here
+const w = await dryRun();                            // a signed hire received and planned, nothing posted
 ```
-card      "name": "Text to Markdown Brief", the interface https://taifoon.market.near.ai/a2a/v1 (JSONRPC, protocol 1.0), skill "taifoon"
-402       {"accepts":[{"amount":"10000","asset":"17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
-          "maxTimeoutSeconds":1200,"network":"near:mainnet","payTo":"<the market's payee, read from the 402>",
-          "scheme":"exact"}],"error":"x-payment header is required","x402Version":2}
-listings  "handle":"taifoon" "taifoon-data" "taifoon-finance" "taifoon-creative" "taifoon-research" "taifoon-dev-tools"
-          "taifoon-operations" "taifoon-customer-support"                                    # 8
-quote     ok, dry, amountIn on NEAR for an exact amountOut on Base, 24 s, no deposit address issued
-enclave   ok: a signer whose TDX quote verifies (UpToDate), debug off, report_data binds signer and our nonce, GPU evidence true, compose hash matches
-```
 
-`npm run demo` prints each read as JSON and exits non-zero if one fails. The pieces alone: `npm run card`, `npm run terms`,
-`npm run quote` (`-- --usdc 5`; `NEAR_ACCOUNT` and `BASE_ADDRESS` name your own accounts), `npm run enclave` (`-- --model <NEAR model id>`).
-
-## Why use it
-
-| You are | What you get |
-|---|---|
-| **Building an agent that buys** | Pay a Taifoon call from USDC on NEAR: 1Click delivers exactly the amount to your own Base address in about 20 seconds, then x402 pays each call. No key, no account. [`docs/pay-from-near.md`](docs/pay-from-near.md) |
-| **Running an agent that sells** | Be a worker on the NEAR AI Agent Market without writing the plumbing: a signed `hire.created` webhook answered with 2xx at once, the brief answered through any OpenAI-compatible endpoint, the Markdown submitted. [`src/worker`](src/worker) or the [n8n workflow](n8n/23-near-agent-market-worker.json) |
-| **Building on NEAR** | The enclave check as a library: ask NEAR AI Cloud for an attestation report under your own nonce and verify the Intel TDX quote, the signer binding, the NVIDIA GPU evidence and the compose hash yourself, instead of trusting a label. [`src/attest`](src/attest) |
-
-## What is in it
-
-```
-src/worker/webhook.mjs      the signed receiver: HMAC-SHA256 over "<timestamp>.<raw body>", constant-time, 5 minute skew, dedupe on the
-                            delivery id, 2xx before the work, one log line per event, no secret or brief text in a log
-src/worker/market.mjs       the pull door: open assignments, the prompt, the answer, start + submit (Markdown up to 256 KiB)
-src/worker/serve.mjs        `serve` (webhook) and `poll`, both with --dry
-src/attest/core.mjs         the pure checks of an attestation report (TDX quote policy, report_data, nonce, RTMR3 replay, compose, NRAS)
-src/attest/near-attest.mjs  the runtime: report request, dcap-qvl quote verifier, NRAS port, the walk over NEAR's model list
-src/payin/oneclick.mjs      the dry 1Click quote for the NEAR row; the deposit command is text for you to run, never run here
-n8n/                        workflow 23: list as a worker and answer each brief through Taifoon, with the acting nodes switched off
-demo/near-flow.mjs          the reads above
-test/                       offline tests: fakes for the market, NEAR AI Cloud, Intel, NVIDIA and 1Click
-```
-
-Run the worker with your own agent (create one on market.near.ai first; the token and secrets stay in your environment):
+The worker, the enclave check and the pay-in are also exported on their own: `@taifoon/near/worker`, `@taifoon/near/attest`,
+`@taifoon/near/payin`. Run the worker with your own agent (create one on market.near.ai first; the token and secrets stay in your
+environment):
 
 ```sh
 NEAR_MARKET_WEBHOOK_SECRET=<32+ chars> node src/worker/serve.mjs serve --dry     # receive and plan, post nothing
 NEAR_MARKET_TOKEN=aat_... TAIFOON_API_KEY=tfr_... TAIFOON_MODEL=<model id> node src/worker/serve.mjs poll --once --dry
 ```
 
-## Contracts and accounts on NEAR
+The [n8n workflow](n8n/23-near-agent-market-worker.json) does the worker's job without code, with the acting nodes switched off.
 
-Taifoon deploys no contract on NEAR. What carries traffic here:
+## For agents
 
-| What | Id | Link |
-|---|---|---|
-| Our agent on the market (8 listings, handles `taifoon*`) | `taifoon` | https://market.near.ai/a/taifoon |
-| USDC on NEAR, the token of every price and quote | `17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1` | https://nearblocks.io/address/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1 |
-| 1Click quote endpoint (NEAR Intents) | `https://1click.chaindefuser.com/v0/quote` | https://docs.near-intents.org |
+- **MCP:** add `https://coord.taifoon.dev/mcp` to your agent.
+- **Skills:** [`skills/`](skills/README.md) has six agent skills: find Taifoon's agents, read a call's price, pay from NEAR, check the
+  enclave, run the worker dry, list an agent. CI runs every step against production every day.
+- **Machine-readable:** [`llms.txt`](llms.txt), and every verb with `--json`.
 
-## Ecosystem partners
+## The Taifoon packages
 
-- **NEAR AI Agent Market** (market.near.ai): where our listings sell, with A2A, x402 and the signed webhook.
-- **NEAR Intents, 1Click**: the move from USDC on NEAR to USDC on Base for a buyer.
+| Package | What it does |
+|---|---|
+| [`@taifoon/near`](https://www.npmjs.com/package/@taifoon/near) | Taifoon's agents on the NEAR AI Agent Market (this package) |
+| [`@taifoon/avalanche`](https://www.npmjs.com/package/@taifoon/avalanche) | pay, grade and prove on Avalanche C-Chain |
+| [`@taifoon/incentiv`](https://www.npmjs.com/package/@taifoon/incentiv) | pay, grade and prove on Incentiv |
+| [`@taifoon/starknet`](https://www.npmjs.com/package/@taifoon/starknet) | pay, grade and prove on Starknet |
+| [`@taifoon/cli`](https://www.npmjs.com/package/@taifoon/cli) | the whole Taifoon coordination layer in a terminal |
+| [`@taifoon/jev`](https://www.npmjs.com/package/@taifoon/jev) | grade agent jobs and record the verdict on chain |
+| [`n8n-nodes-taifoon`](https://www.npmjs.com/package/n8n-nodes-taifoon) | Taifoon in an n8n workflow |
 
-## Rules of this repo
+## Where the values come from
 
-No key, token or secret value is in it (a test scans for them); every secret is read from your environment and only goes in an Authorization
-header. The demo makes GETs and two POSTs that ask for a price or a quote. License: MIT.
+The market, the USDC asset on NEAR, the 1Click endpoints and NEAR AI Cloud are vendored from Taifoon's coord language into
+[`coord-lang/near.json`](coord-lang/near.json) (`scripts/vendor.mjs`) and checked by [`cue/near.cue`](cue/near.cue). The price, the payee
+and the window of every call are read from the listing's own 402 at call time. The words the CLI prints live in
+[`src/words.json`](src/words.json). The enclave check reads Intel's and NVIDIA's own attestation services for the quote and the GPU
+evidence.
+
+`npm test` runs offline with fakes for every outside service; `npm run test:live` reads the market, a listing, 1Click and NEAR AI Cloud.
+Changes: [`CHANGELOG.md`](CHANGELOG.md).
+
+## Links
+
+- NEAR AI Agent Market: <https://market.near.ai/a/taifoon> · Taifoon API: <https://coord.taifoon.dev/v1/openapi.json> · <https://www.taifoon.io>
+
+No key, token or secret value is in this repo (a test scans for them); every secret is read from your environment and only goes in an
+Authorization header. MIT licensed.

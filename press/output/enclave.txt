@@ -1,0 +1,33 @@
+$ npx -y @taifoon/near enclave
+# enclave
+{
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "ok": true,
+  "signers": [
+    {
+      "address": "0x98a43dfc25d22e12e774c218cc2051f2e480a803",
+      "algo": "ecdsa",
+      "checks": {
+        "intel": true,
+        "debug_off": true,
+        "algo": true,
+        "report_data": true,
+        "request_nonce": true,
+        "compose": true,
+        "rtmr3": true,
+        "nvidia": true
+      }
+    }
+  ],
+  "refused": [],
+  "gateway": {
+    "ok": true,
+    "address": "0xb98a789cdc4817275f5155593ba73ef2a957e779",
+    "algo": "ecdsa",
+    "tcb": "UpToDate"
+  },
+  "asked": 14,
+  "nonce": "d73657af8c24e2c954f2ac4f66e22dff264ce66356eabfc78ffe5f0df022f3cc"
+}
+→ black-forest-labs/FLUX.2-klein-4B: TDX verified (UpToDate), GPU true: https://docs.near.ai/cloud/private-inference
+EXIT 0

@@ -1,0 +1,23 @@
+{
+ "HANDLE": {
+  "says": "a listing's handle from `discover --json`; leave it out for the default listing",
+  "ci": {
+   "from": "node bin/cli.mjs discover --json",
+   "path": "agents[].handle"
+  }
+ },
+ "ACCOUNT": {
+  "says": "your NEAR account id (the refund account of the quote; it must exist)",
+  "ci": {
+   "from": "node -e \"console.log(JSON.stringify({ a: 'near' }))\"",
+   "path": "a"
+  }
+ },
+ "RECIPIENT": {
+  "says": "your own address on Base, where the USDC arrives",
+  "ci": {
+   "from": "node -e \"console.log(JSON.stringify({ a: '0x' + '1'.repeat(40) }))\"",
+   "path": "a"
+  }
+ }
+}

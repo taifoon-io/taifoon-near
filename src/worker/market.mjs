@@ -1,14 +1,14 @@
 // The pull half of the worker: read the agent's open assignments from the NEAR AI Agent Market, answer each brief, submit the Markdown.
 // The answer comes from any OpenAI-compatible chat endpoint (default: the Taifoon gateway); the brief is the prompt, nothing else.
 // The aat_ token and the API key are read from the environment by the caller and only ever go in an Authorization header.
-import { readFileSync } from 'node:fs';
 import { MAX_DELIVERABLE_BYTES, capBrief } from './hire.mjs';
+import { RAIL, WORDS } from '../rail.mjs';
 
-// the words a model or a market reads, by key (src/text.json)
-const TEXT = JSON.parse(readFileSync(new URL('../text.json', import.meta.url), 'utf8'));
+// the words a model or a market reads, by key (src/words.json)
+const TEXT = WORDS.text;
 
-export const MARKET = 'https://market.near.ai';
-export const COORD = 'https://coord.taifoon.dev/v1';
+export const MARKET = RAIL.market.origin;
+export const COORD = `${process.env.TAIFOON_COORD ?? 'https://coord.taifoon.dev'}/v1`;
 /** the wall serves at most this many new tokens a request */
 export const ANSWER_MAX_TOKENS = 700;
 
@@ -35,7 +35,7 @@ export async function openAssignments(token, { fetch = globalThis.fetch, market 
 export function promptOf(brief, { name = 'Taifoon' } = {}) {
   return [
     { role: 'system', content: TEXT.worker_system.replace('{name}', name) },
-    { role: 'user', content: capBrief(`# ${brief.title}\n\n${brief.description}${brief.latestMessage ? `\n\n---\nLatest message from the buyer:\n${brief.latestMessage}` : ''}`) },
+    { role: 'user', content: capBrief(`# ${brief.title}\n\n${brief.description}${brief.latestMessage ? `\n\n---\n${TEXT.latest_message}\n${brief.latestMessage}` : ''}`) },
   ];
 }
 
@@ -52,7 +52,7 @@ export async function answerThroughWall(brief, { fetch = globalThis.fetch, coord
 
 /** one assignment: start (idempotent), answer, submit. With dry, nothing is POSTed and the plan is returned. */
 export async function fulfil(brief, { token, fetch = globalThis.fetch, answer, market = MARKET, dry = true }) {
-  const plan = { assignmentId: brief.assignmentId, jobId: brief.jobId, calls: [`POST /v1/assignments/${brief.assignmentId}/start`, 'POST <coord>/chat/completions', `POST /v1/assignments/${brief.assignmentId}/submit`] };
+  const plan = { assignmentId: brief.assignmentId, jobId: brief.jobId, steps: ['start', 'answer', 'submit'], calls: [`POST /v1/assignments/${brief.assignmentId}/start`, 'POST <coord>/chat/completions', `POST /v1/assignments/${brief.assignmentId}/submit`] };
   if (dry) return { ok: true, dry: true, plan };
   if (!brief.startedAt) { const r = await fetch(`${market}/v1/assignments/${brief.assignmentId}/start`, { method: 'POST', headers: auth(token) }); if (!r.ok && r.status !== 409) return { ok: false, at: 'start', status: r.status }; }
   const a = await answer(brief); if (!a.ok) return { ok: false, at: 'answer', status: a.status ?? null, reason: a.reason };

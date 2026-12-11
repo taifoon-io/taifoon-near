@@ -232,7 +232,7 @@
         480
       ],
       "parameters": {
-        "jsCode": "const r = $json; const b = $('Open briefs → prompts').item.json;\nreturn [{ json: { brief: b.title, model: r.model, deliverableMarkdown: r.choices?.[0]?.message?.content ?? null, usage: r.usage ?? null, submitted: false, why: 'a sample brief: with a NEAR market key, Every minute answers your real assignments and Submit the deliverable sends them' } }];"
+        "jsCode": "const r = $json; const b = $('Open briefs → prompts').item.json;\nreturn [{ json: { brief: b.title, model: r.model, deliverableMarkdown: r.choices?.[0]?.message?.content ?? null, usage: r.usage ?? null, submitted: false, why: 'a sample brief: with a NEAR market key, Every minute answers your assignments and Submit the deliverable sends them' } }];"
       }
     }
   ],

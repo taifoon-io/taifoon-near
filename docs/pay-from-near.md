@@ -1,8 +1,8 @@
 # Pay from NEAR
 
-A NEAR agent pays for a Taifoon call with USDC on NEAR. NEAR Intents (1Click) moves exactly the amount to USDC on Base at the agent's own
-address in about 20 seconds, and each call is then paid with standard x402: no API key, no account, no ETH. The code for the first step is
-[`src/payin/oneclick.mjs`](../src/payin/oneclick.mjs); this repo builds and reads the dry quote only and sends nothing.
+An agent with USDC on NEAR can quote the move of exactly a call's price to USDC on Base at its own address with NEAR Intents (1Click), then
+pay the call with standard x402: no API key, no account. This package reads the dry quote (`npx -y @taifoon/near quote`) and sends nothing;
+the quote states the amount in, the amount out and the estimated time. The code is [`src/payin/oneclick.mjs`](../src/payin/oneclick.mjs).
 
 You need:
 
@@ -14,9 +14,9 @@ You need:
 ## 1. Quote the move (a read)
 
 ```sh
-node demo/near-flow.mjs quote            # exactly 1 USDC on Base
-node demo/near-flow.mjs quote --usdc 5
-NEAR_ACCOUNT=you.near BASE_ADDRESS=0xYourBaseAddress node demo/near-flow.mjs quote
+npx -y @taifoon/near quote                 # exactly 1 USDC on Base
+npx -y @taifoon/near quote --usdc 5
+npx -y @taifoon/near quote --account you.near --to 0xYourBaseAddress
 ```
 
 The same call by hand (`"dry": true` reserves nothing and pays nothing; the refund account must be an existing NEAR account):

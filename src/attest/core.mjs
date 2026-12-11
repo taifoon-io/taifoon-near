@@ -8,6 +8,11 @@
 //   compose      mr_config_id is 0x01 || sha256(app_compose) when the report carries a compose (the code the enclave runs)
 // A signer passes when every check it carries passes. Pure: the quote verifier, NRAS, the clock and the nonce are passed in.
 import { createHash } from 'node:crypto';
+import { WORDS } from '../rail.mjs';
+
+// the reasons a check fails, by key (src/words.json)
+const W = WORDS.enclave_why;
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => String(vars[k] ?? m));
 
 export const NEAR_ATTEST_RULE = 'near-attest';
 export const SIGNERS_SCHEMA = 'taifoon.near-attest.signers.v1';
@@ -75,7 +80,7 @@ export function reportDataChecks(att, nonce, reportDataHex) {
   } catch (e) { return { binds_address: false, embeds_nonce: false, why: e.message }; }
   const binds_address = first === expected;
   const embeds_nonce = isHex(hex(nonce), 64) && second === hex(nonce);
-  return { binds_address, embeds_nonce, ...(binds_address && embeds_nonce ? {} : { why: `${binds_address ? '' : 'report_data does not bind signing_address'}${!binds_address && !embeds_nonce ? '; ' : ''}${embeds_nonce ? '' : 'report_data does not embed our nonce'}` }) };
+  return { binds_address, embeds_nonce, ...(binds_address && embeds_nonce ? {} : { why: [!binds_address && W.binds_address, !embeds_nonce && W.embeds_nonce].filter(Boolean).join('; ') }) };
 }
 
 /** the app compose the enclave attests (tcb_info.app_compose, a string), or null. Pure. */
@@ -135,12 +140,11 @@ export function checkAttestation(att, nonce, intel, nras, { gpu = true } = {}) {
   checks.rtmr3 = !!replay && !!intel?.rt_mr3 && replay === hex(intel.rt_mr3);
   const g = gpu ? gpuPayloadOf(att) : null;
   if (gpu) checks.nvidia = !!g && String(g.nonce ?? '').toLowerCase() === hex(nonce) && nras === true;
-  const intelStatus = intel?.status ? ` (${intel.status})` : '';
-  const why = [!checks.intel && `the TDX quote does not verify under the policy${intelStatus}`, !checks.debug_off && 'the TD runs in debug mode, or its attributes were not read',
-    !checks.algo && `signing_algo ${att?.signing_algo ?? 'none'} is not ${SIGNING_ALGO} with a 20-byte address`, !checks.report_data && rd.why,
-    !checks.request_nonce && 'the report does not echo our nonce', !checks.compose && (c ? 'MRCONFIGID is not 0x01 ‖ sha256(app_compose) ‖ 15 zero bytes' : 'the report carries no app_compose'),
-    !checks.rtmr3 && (replay ? 'the event log does not replay to RTMR3' : 'the event log is unreadable or an event digest disagrees'),
-    gpu && !checks.nvidia && (!g ? 'no GPU evidence' : String(g.nonce ?? '').toLowerCase() !== hex(nonce) ? 'the GPU evidence does not carry our nonce' : `NRAS did not answer true (${nras})`)].filter(Boolean);
+  const why = [!checks.intel && fill(W.intel, { status: intel?.status ? ` (${intel.status})` : '' }), !checks.debug_off && W.debug,
+    !checks.algo && fill(W.algo, { algo: att?.signing_algo ?? 'none', expected: SIGNING_ALGO }), !checks.report_data && rd.why,
+    !checks.request_nonce && W.request_nonce, !checks.compose && (c ? W.compose_mismatch : W.compose_missing),
+    !checks.rtmr3 && (replay ? W.rtmr3_replay : W.rtmr3_unreadable),
+    gpu && !checks.nvidia && (!g ? W.gpu_missing : String(g.nonce ?? '').toLowerCase() !== hex(nonce) ? W.gpu_nonce : fill(W.gpu_nras, { nras }))].filter(Boolean);
   return { ok: Object.values(checks).every(Boolean), checks, ...(why.length ? { why: why.join('; ') } : {}), ...(c ? { compose_sha256: c.compose_sha256 } : {}), ...(intel?.status ? { tcb: intel.status } : {}) };
 }
 

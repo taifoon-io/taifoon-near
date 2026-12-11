@@ -1,0 +1,3 @@
+$ npx -y @taifoon/near card | tail -1
+→ Text to Markdown Brief, A2A 1.0 over JSONRPC at https://taifoon.market.near.ai/a2a/v1: https://market.near.ai/a/taifoon
+EXIT 0

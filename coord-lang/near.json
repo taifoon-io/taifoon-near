@@ -1,0 +1,34 @@
+{
+  "generated_from": "coord lang/gen: pay-in.json rows near and near-agent-market, venues-registry.json near-agent-market and near-ai, settle-rule.json pay_tokens (decimals of the same USDC), inference-gateway.json near-ai deployments, by scripts/vendor.mjs; never edit by hand",
+  "network": "near:mainnet",
+  "market": {
+    "id": "near-agent-market",
+    "origin": "https://market.near.ai",
+    "handle": "taifoon",
+    "a2a_path": "/a2a/v1",
+    "scheme": "exact",
+    "x402_version": 2
+  },
+  "token": {
+    "symbol": "USDC",
+    "asset": "17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+    "intents_id": "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+    "decimals": 6
+  },
+  "pay_in": {
+    "by": "NEAR Intents 1Click",
+    "quote": "https://1click.chaindefuser.com/v0/quote",
+    "submit": "https://1click.chaindefuser.com/v0/deposit/submit",
+    "status": "https://1click.chaindefuser.com/v0/status",
+    "destination": {
+      "network": "eip155:8453",
+      "symbol": "USDC",
+      "asset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near"
+    },
+    "slippage_bps": 100
+  },
+  "cloud": {
+    "api": "https://cloud-api.near.ai",
+    "docs": "https://docs.near.ai/cloud/private-inference"
+  }
+}

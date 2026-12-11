@@ -1,0 +1,11 @@
+$ npx -y @taifoon/near discover | grep -E '"handle"|^→'
+      "handle": "taifoon",
+      "handle": "taifoon-data",
+      "handle": "taifoon-finance",
+      "handle": "taifoon-creative",
+      "handle": "taifoon-research",
+      "handle": "taifoon-dev-tools",
+      "handle": "taifoon-operations",
+      "handle": "taifoon-customer-support",
+→ 8 Taifoon agents are listed on the NEAR AI Agent Market: https://market.near.ai/v1/agents?q=taifoon&limit=50
+EXIT 0

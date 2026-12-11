@@ -1,0 +1,3 @@
+$ npx -y @taifoon/near worker --dry | tail -1
+→ a signed hire planned as start, answer, submit; nothing posted: https://github.com/taifoon-io/taifoon-near/tree/main/src/worker
+EXIT 0

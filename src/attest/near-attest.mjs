@@ -7,9 +7,10 @@
 // With no --model it walks NEAR's own model list until one answers a report with model attestations.
 import { randomBytes } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { RAIL, WORDS } from '../rail.mjs';
 import { SIGNING_ALGO, attestationsOf, checkAttestation, gpuPayloadOf, nonceOf, nrasVerdictOf, signersRecord } from './core.mjs';
 
-export const NEAR_API = 'https://cloud-api.near.ai';
+export const NEAR_API = RAIL.cloud.api;
 export const NRAS_URL = 'https://nras.attestation.nvidia.com/v3/attest/gpu';
 export const PCCS_URL = 'https://api.trustedservices.intel.com/tdx/certification/v4';
 const UA = 'taifoon-near-attest';
@@ -59,7 +60,7 @@ export async function attestModel(venueModel, { key, fetchImpl = fetch, verifyQu
   const g = report?.gateway_attestation;
   const gateway = g && typeof g === 'object'
     ? { signing_address: g.signing_address ?? null, signing_algo: g.signing_algo ?? null, ...checkAttestation(g, nonce, await quoteOf(g), null, { gpu: false }) }
-    : { ok: false, signing_address: null, signing_algo: null, why: 'the report carries no gateway_attestation' };
+    : { ok: false, signing_address: null, signing_algo: null, why: WORDS.enclave_why.no_gateway };
   const atts = attestationsOf(report);
   if (!atts.length) return { model: venueModel, ok: false, reason: 'no_model_attestation', record: null };
   const results = [];

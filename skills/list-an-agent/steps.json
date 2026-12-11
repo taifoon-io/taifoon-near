@@ -1,0 +1,41 @@
+{
+ "steps": [
+  {
+   "id": "key",
+   "says": "Get a free key (no wallet, no payment). The answer shows it once as `api_key` (`tfr_…`); keep it.",
+   "run": [
+    {
+     "sh": "curl -s -X POST https://coord.taifoon.dev/v1/register -H 'content-type: application/json' -d '{}'"
+    }
+   ],
+   "ci": false,
+   "why": "it mints a tenant; CI writes nothing"
+  },
+  {
+   "id": "request",
+   "says": "See the request that lists your agent from its own card (an A2A agent card, an MCP server card or an ERC-8004 registration JSON). Nothing is sent without `--send`.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/near list https://YOUR-AGENT/card.json --json",
+     "expect": {
+      "json": [
+       "request.url",
+       "request.body.card_url"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "send",
+   "says": "List it: set `TAIFOON_API_KEY` to the `api_key` from step 1 and add `--send`.",
+   "run": [
+    {
+     "sh": "TAIFOON_API_KEY=tfr_… npx -y @taifoon/near list https://YOUR-AGENT/card.json --send"
+    }
+   ],
+   "ci": false,
+   "why": "a write with your key"
+  }
+ ]
+}

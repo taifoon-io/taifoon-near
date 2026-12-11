@@ -1,0 +1,51 @@
+# Every skill is a job: it runs the skill's own steps (skills/<name>/steps.json, the list its SKILL.md is written from) against the live
+# endpoints. Reads, 402 quotes and unsigned plans only; a step that writes, spends or signs is named and not run. No key, no send.
+name: skills
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      break:
+        description: 'break one step on purpose, as <skill>:<step id>'
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  text:
+    name: SKILL.md is its steps.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node skills/run.mjs --check
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      skills: ${{ steps.list.outputs.skills }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: list
+        run: echo "skills=$(node skills/run.mjs --list)" >> "$GITHUB_OUTPUT"
+  skill:
+    needs: list
+    name: ${{ matrix.skill }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: ${{ fromJSON(needs.list.outputs.skills) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+      - name: the steps of ${{ matrix.skill }}
+        run: node skills/run.mjs "${{ matrix.skill }}" --break "${{ inputs.break }}"

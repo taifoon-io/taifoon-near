@@ -1,0 +1,24 @@
+{
+ "pre": "Node 18 or newer. Every command runs with npx; nothing to install. The report is a free read: no key, no completion bought.",
+ "steps": [
+  {
+   "id": "check",
+   "says": "Ask for a report under a fresh nonce and verify it: the TDX quote, debug off, the report data that binds the signer and your nonce, the GPU evidence and the compose hash. With no model it walks NEAR's own list until one answers with a model attestation; name one with `--model <id>`.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/near enclave --json",
+     "expect": {
+      "json": [
+       "model",
+       "signers[].address",
+       "signers[].checks.intel",
+       "signers[].checks.report_data",
+       "signers[].checks.nvidia",
+       "gateway.tcb"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
