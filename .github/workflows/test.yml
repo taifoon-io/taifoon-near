@@ -23,9 +23,9 @@ jobs:
         run: npm test
       - name: live reads (the market, a listing's card and 402, a dry quote, an enclave check, the worker dry run); nothing is signed, sent or paid
         run: npm run test:live
-      - name: the demo stops at a dry quote
+      - name: the worker dry run posts nothing
         run: |
-          node bin/cli.mjs demo > demo.out && grep -q '"dry": true' demo.out
+          node bin/cli.mjs worker --dry | grep -q '"posted": 0'
       - name: the vendored rail has its shape
         run: |
           curl -fsSL https://github.com/cue-lang/cue/releases/download/v0.11.0/cue_v0.11.0_linux_amd64.tar.gz | tar xz -C "$RUNNER_TEMP" cue
